@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     github_api_token: str | None = Field(default=None, alias="GITHUB_API_TOKEN")
 
     gemini_api_key: str | None = Field(default=None, alias="GEMINI_API_KEY")
-    gemini_model: str = Field(default="gemini-2.0-flash", alias="GEMINI_MODEL")
+    gemini_model: str = Field(default="gemini-2.5-flash", alias="GEMINI_MODEL")
 
     request_timeout_seconds: float = Field(default=20.0, alias="REQUEST_TIMEOUT_SECONDS")
     cors_origins_raw: str = Field(

@@ -35,7 +35,7 @@ SCORE_KEYS = (
     "presentation",
     "community",
 )
-FALLBACK_MODEL = "gemini-1.5-pro"
+FALLBACK_MODEL = "gemini-2.5-flash-lite"
 JSON_SCHEMA_DESCRIPTION = (
     '{"scores":{"activity":number,"project_quality":number,"architecture_depth":number,'
     '"presentation":number,"community":number},'
@@ -381,10 +381,13 @@ class AIReviewService:
         if index >= len(candidate_models) - 1:
             return False
 
+        if isinstance(error, genai_errors.ServerError):
+            return True
+
         if isinstance(error, genai_errors.ClientError):
             code = getattr(error, "code", None)
             message = self._extract_error_message(error).lower()
-            return code in {400, 404} or "not found" in message or "unsupported" in message
+            return code in {400, 404, 429} or "not found" in message or "unsupported" in message
 
         return False
 
